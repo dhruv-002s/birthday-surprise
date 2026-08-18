@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="A special birthday surprise for Sadia">
+  <meta name="theme-color" content="#160F14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Happy Birthday, Sadia 🧿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Nunito+Sans:ital,wght@0,300;0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Decorative particle canvas (lightweight, shared) -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 1 — CINEMATIC OPENING
+       Edit opening text in script.js → CONFIG
+  ═══════════════════════════════════════════ -->
+  <section id="opening" class="screen opening" aria-label="Opening surprise">
+    <div class="opening-glow"></div>
+    <div class="opening-content">
+      <p class="opening-line line-1" data-text="Hey, Begum Sahiba... 🧿"></p>
+      <p class="opening-line line-2" data-text="I made something special for you."></p>
+      <button id="open-surprise-btn" class="surprise-btn" type="button" aria-label="Open your surprise">
+        <span class="surprise-btn-text">Open Your Surprise 💌</span>
+        <span class="surprise-btn-shimmer"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECTION 2 — BIRTHDAY REVEAL
+  ═══════════════════════════════════════════ -->
+  <section id="birthday-reveal" class="screen reveal hidden" aria-label="Birthday reveal">
+    <div class="reveal-glow"></div>
+    <div class="reveal-content">
+      <p class="reveal-line r-line-1">Today is a little more special...</p>
+      <p class="reveal-line r-line-2">Because it's YOUR day ❤️</p>
+      <div class="reveal-drama">
+        <h1 class="reveal-happy">HAPPY BIRTHDAY</h1>
+        <h2 class="reveal-name">SADIA</h2>
+        <p class="reveal-special">Begum Sahiba 🧿</p>
+        <p class="reveal-date">20 August</p>
+      </div>
+    </div>
+    <p class="scroll-hint hidden" id="scroll-hint">Scroll to continue ↓</p>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN JOURNEY (scrollable after reveal)
+  ═══════════════════════════════════════════ -->
+  <main id="main-journey" class="main-journey hidden" aria-label="Birthday journey">
+
+    <!-- SECTION 4 — MEMORY / SCRAPBOOK -->
+    <section id="scrapbook" class="section scrapbook-section" aria-label="Our memories">
+      <div class="section-inner">
+        <header class="section-header reveal-on-scroll">
+          <span class="section-tag">Memories</span>
+          <h2 class="section-title">Our Little World 🫶</h2>
+          <p class="section-subtitle">Every moment with you feels like home.</p>
+        </header>
+        <div id="scrapbook-gallery" class="scrapbook-gallery" role="list">
+          <!-- Photos injected by script.js from CONFIG.photos -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 — PERSONAL VIDEOS -->
+    <section id="videos" class="section videos-section" aria-label="Video memories">
+      <div class="section-inner">
+        <header class="section-header reveal-on-scroll">
+          <span class="section-tag">Moments</span>
+          <h2 class="section-title">Some Moments, Some Memories ❤️</h2>
+          <p class="section-subtitle">Some moments deserve to be remembered forever. ❤️</p>
+        </header>
+        <div id="video-gallery" class="video-gallery">
+          <!-- Videos injected by script.js from CONFIG.videos -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 — THINGS I LOVE -->
+    <section id="love-cards" class="section love-section" aria-label="Things I love about you">
+      <div class="section-inner">
+        <header class="section-header reveal-on-scroll">
+          <span class="section-tag">For You</span>
+          <h2 class="section-title">A Few Things I Love About You 🌸</h2>
+        </header>
+        <div class="love-cards-grid">
+          <article class="love-card reveal-on-scroll">Your smile ❤️</article>
+          <article class="love-card reveal-on-scroll">Your little habits 🫶</article>
+          <article class="love-card reveal-on-scroll">Our silly moments 😂</article>
+          <article class="love-card reveal-on-scroll">The way you make ordinary days special 🌷</article>
+          <article class="love-card reveal-on-scroll love-card-wide">Just... you. 💗</article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7 — BIRTHDAY LETTER -->
+    <!-- Edit letter content in script.js → birthdayLetter -->
+    <section id="letter" class="section letter-section" aria-label="Birthday letter">
+      <div class="section-inner">
+        <header class="section-header reveal-on-scroll">
+          <span class="section-tag">From Dhruv</span>
+          <h2 class="section-title">A Letter For You 💌</h2>
+        </header>
+        <div class="letter-envelope reveal-on-scroll">
+          <div class="letter-paper">
+            <div id="letter-content" class="letter-content" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8 — CUTE INTERACTION -->
+    <section id="interaction" class="section interaction-section" aria-label="A question for you">
+      <div class="section-inner">
+        <div class="interaction-box reveal-on-scroll">
+          <p class="interaction-question q-1">One question for you... 👀</p>
+          <p class="interaction-question q-2">Do you know how special you are to me?</p>
+          <div class="interaction-buttons" id="interaction-buttons">
+            <button type="button" class="choice-btn choice-yes" data-answer="yes">YES ❤️</button>
+            <button type="button" class="choice-btn choice-no" data-answer="no">NO 🥺</button>
+          </div>
+          <p class="interaction-response hidden" id="interaction-response" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9 — FINAL SURPRISE -->
+    <section id="finale" class="section finale-section" aria-label="Final surprise">
+      <div class="finale-glow"></div>
+      <div class="section-inner finale-inner">
+        <p class="finale-line f-line-1 reveal-on-scroll">One Last Thing...</p>
+        <h2 class="finale-line f-line-2 reveal-on-scroll">Happy Birthday, Sadia ❤️</h2>
+        <p class="finale-line f-line-3 reveal-on-scroll">Begum Sahiba 🧿</p>
+        <p class="finale-line f-line-4 reveal-on-scroll">Thank you for being you.</p>
+        <p class="finale-signature reveal-on-scroll">Made by Dhruv, your husband 💓🧿</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SECTION 3 — MUSIC CONTROL -->
+  <!-- Music file path set in script.js → CONFIG.musicPath -->
+  <div id="music-control" class="music-control hidden" aria-label="Music controls">
+    <button id="music-toggle" class="music-btn" type="button" aria-label="Play music" aria-pressed="false">
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="icon-pause hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </button>
+    <span class="music-label">♪</span>
+  </div>
+
+  <!-- Fallback manual play if autoplay blocked -->
+  <button id="music-fallback" class="music-fallback hidden" type="button">
+    Tap to play music ♪
+  </button>
+
+  <audio id="bg-music" preload="metadata" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
